@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-shell",
+  "type": "registry:ui",
+  "title": "PageShell",
+  "description": "Root layout primitive for swftbox pages. Linear-density rounded inset panel: warm off-white sidebar bg with a content panel that sits inset with rounded-l-xl on desktop. Sidebar has NO border-r (the rounded panel provides visual separation). Uses bg-sidebar token, shadow-linear-card, and hidden md:flex for mobile collapse.",
+  "author": "swftbox <https://swftbox.local>",
+  "categories": ["layout", "composite"],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/page-shell.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * PageShell — Root layout primitive for all pages.\n *\n * Implements the Linear-density rounded inset panel: a warm off-white sidebar\n * bg with a content panel that sits inset with rounded-l-xl on desktop.\n *\n * Design decisions:\n * - Sidebar has NO border-r (the rounded panel provides visual separation)\n * - Sidebar bg comes from --sidebar-background token (warm off-white)\n * - Content panel uses `rounded-l-xl` + hairline shadow for the inset look\n * - Sidebar is `hidden md:flex` — mobile shows content full-width\n * - Content uses `flex-1 min-w-0` to avoid layout overflow\n *\n * Note: The app already uses shadcn's SidebarProvider/SidebarInset in App.tsx.\n * PageShell is for pages/contexts where a simpler shell is needed, OR to wrap\n * rendered content inside SidebarInset with consistent padding. When used\n * inside App.tsx's SidebarInset, prefer PageShell.Content alone (no Sidebar slot).\n *\n * Composition:\n *   <PageShell>\n *     <PageShell.Sidebar>...</PageShell.Sidebar>\n *     <PageShell.Content>...</PageShell.Content>\n *   </PageShell>\n */\n\ninterface PageShellProps {\n  readonly children: React.ReactNode\n  readonly className?: string\n}\n\nfunction PageShellRoot({ children, className }: PageShellProps): React.JSX.Element {\n  return (\n    <div className={cn(\"flex h-full w-full bg-sidebar\", className)}>\n      {children}\n    </div>\n  )\n}\n\ninterface PageShellSidebarProps {\n  readonly children: React.ReactNode\n  readonly className?: string\n}\n\nfunction PageShellSidebar({ children, className }: PageShellSidebarProps): React.JSX.Element {\n  return (\n    <aside\n      className={cn(\n        \"hidden md:flex flex-col w-[240px] shrink-0 bg-sidebar text-sidebar-foreground\",\n        className\n      )}\n    >\n      {children}\n    </aside>\n  )\n}\n\ninterface PageShellContentProps {\n  readonly children: React.ReactNode\n  readonly className?: string\n  /**\n   * When true (default), applies standard page padding `p-4 md:p-6`.\n   * Set to false for pages that manage their own padding (e.g. split-panel).\n   */\n  readonly padded?: boolean\n}\n\nfunction PageShellContent({\n  children,\n  className,\n  padded = true,\n}: PageShellContentProps): React.JSX.Element {\n  return (\n    <main\n      className={cn(\n        \"flex flex-col flex-1 min-w-0 min-h-0 bg-background\",\n        \"md:rounded-l-xl md:my-2 md:mr-2 overflow-hidden\",\n        \"shadow-linear-card\",\n        padded && \"p-4 md:p-6\",\n        className\n      )}\n    >\n      {children}\n    </main>\n  )\n}\n\ntype PageShellComponent = typeof PageShellRoot & {\n  Sidebar: typeof PageShellSidebar\n  Content: typeof PageShellContent\n}\n\nconst PageShell = PageShellRoot as PageShellComponent\nPageShell.Sidebar = PageShellSidebar\nPageShell.Content = PageShellContent\n\nexport { PageShell }\nexport type { PageShellProps, PageShellSidebarProps, PageShellContentProps }\n"
+    }
+  ],
+  "tailwind": {},
+  "cssVars": {}
+}

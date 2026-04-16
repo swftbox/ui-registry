@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "swftbox-ui",
+  "homepage": "https://swftbox.local",
+  "items": [
+    {
+      "name": "page-shell",
+      "type": "registry:ui",
+      "title": "PageShell",
+      "description": "Root layout primitive — warm off-white sidebar + rounded inset content panel (Linear density)."
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "PageHeader",
+      "description": "Canonical 2-row page header: BreadcrumbRow (h-[34px], inline count) + TabRow (h-[38px], pill tabs + toolbar)."
+    },
+    {
+      "name": "filter-toolbar",
+      "type": "registry:ui",
+      "title": "FilterToolbar",
+      "description": "Generic filter chip bar — bg-background chips on bg-muted/50 strip, responsive flex-wrap + overflow-x-auto."
+    },
+    {
+      "name": "detail-panel",
+      "type": "registry:ui",
+      "title": "DetailPanel",
+      "description": "Inline split-panel detail view — Header / Body (flex-1 + min-h-0) / Footer / Empty subcomponents."
+    },
+    {
+      "name": "settings-layout",
+      "type": "registry:ui",
+      "title": "SettingsLayout",
+      "description": "Two-column settings archetype (left nav + right content). Bundles SettingsSection / SettingsField / SettingItem primitives."
+    }
+  ]
+}

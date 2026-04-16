@@ -1,0 +1,10 @@
+{
+  "name": "@swftbox/ui-registry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private shadcn registry for swftbox composite page primitives (PageShell, PageHeader, FilterToolbar, DetailPanel, SettingsLayout).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "validate": "node -e \"const fs=require('fs'),p=require('path');const r=JSON.parse(fs.readFileSync('registry.json'));let ok=true;for(const it of r.items){const f=p.join('registry',it.name+'.json');if(!fs.existsSync(f)){console.error('MISSING',f);ok=false;continue;}const j=JSON.parse(fs.readFileSync(f));if(j.name!==it.name){console.error('NAME MISMATCH',f);ok=false;}if(!j.files||!j.files[0]||!j.files[0].content||!j.files[0].content.includes('export')){console.error('EMPTY OR NO EXPORT',f);ok=false;}}process.exit(ok?0:1);\""
+  }
+}
