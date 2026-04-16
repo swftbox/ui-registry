@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>@swftbox/ui-registry</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fafaf9;
+    --fg: #1c1c1a;
+    --muted: #6b6b68;
+    --border: #e7e5e4;
+    --card: #ffffff;
+    --accent: #18181b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  header {
+    border-bottom: 0.5px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 550;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f0ed;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    border: 0.5px solid var(--border);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  p.lede {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+    max-width: 60ch;
+  }
+  h2 {
+    font-size: 13px;
+    font-weight: 550;
+    margin: 32px 0 12px;
+    color: var(--fg);
+  }
+  h2.quiet {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 32px;
+  }
+  ul.items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .item {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+  }
+  .item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .item-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .item-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .item-desc {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 10px;
+  }
+  pre {
+    background: #f7f6f4;
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 0.5px solid var(--border); }
+  a:hover { border-bottom-color: var(--accent); }
+  footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 0.5px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+  }
+  code.inline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: #f1f0ed;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>@swftbox/ui-registry<span class="tag">v0.1.0</span></h1>
+    <p class="lede">swftbox composite page primitives — a shadcn-compatible registry of layout, header, filter, detail-panel, and settings scaffolds built for Linear-density productivity UIs.</p>
+  </header>
+
+  <h2>Items</h2>
+  <ul class="items">
+    <li class="item">
+      <div class="item-head">
+        <span class="item-name">page-shell</span>
+        <span class="item-title">PageShell</span>
+      </div>
+      <p class="item-desc">Root layout primitive — warm off-white sidebar + rounded inset content panel (Linear density).</p>
+      <pre>npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/page-shell.json</pre>
+    </li>
+    <li class="item">
+      <div class="item-head">
+        <span class="item-name">page-header</span>
+        <span class="item-title">PageHeader</span>
+      </div>
+      <p class="item-desc">Canonical 2-row page header: BreadcrumbRow (h-[34px], inline count) + TabRow (h-[38px], pill tabs + toolbar).</p>
+      <pre>npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/page-header.json</pre>
+    </li>
+    <li class="item">
+      <div class="item-head">
+        <span class="item-name">filter-toolbar</span>
+        <span class="item-title">FilterToolbar</span>
+      </div>
+      <p class="item-desc">Generic filter chip bar — bg-background chips on bg-muted/50 strip, responsive flex-wrap + overflow-x-auto.</p>
+      <pre>npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/filter-toolbar.json</pre>
+    </li>
+    <li class="item">
+      <div class="item-head">
+        <span class="item-name">detail-panel</span>
+        <span class="item-title">DetailPanel</span>
+      </div>
+      <p class="item-desc">Inline split-panel detail view — Header / Body (flex-1 + min-h-0) / Footer / Empty subcomponents.</p>
+      <pre>npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/detail-panel.json</pre>
+    </li>
+    <li class="item">
+      <div class="item-head">
+        <span class="item-name">settings-layout</span>
+        <span class="item-title">SettingsLayout</span>
+      </div>
+      <p class="item-desc">Two-column settings archetype (left nav + right content). Bundles SettingsSection / SettingsField / SettingItem primitives.</p>
+      <pre>npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/settings-layout.json</pre>
+    </li>
+  </ul>
+
+  <h2>Prerequisites</h2>
+  <p class="lede">
+    Host app must have <code class="inline">npx shadcn@latest init</code> run, path alias <code class="inline">@/</code> → <code class="inline">src/</code>, the shadcn <code class="inline">cn()</code> helper at <code class="inline">@/lib/utils</code>, and the strict-linear-ui CSS tokens (<code class="inline">--sidebar</code>, <code class="inline">--border</code>, <code class="inline">shadow-linear-card</code>, etc.). See <a href="https://github.com/swftbox/ui-registry/blob/main/INSTALL.md">INSTALL.md</a> for details.
+  </p>
+
+  <h2>Manifest</h2>
+  <pre>https://swftbox.github.io/ui-registry/registry.json</pre>
+
+  <footer>
+    swftbox · <a href="https://github.com/swftbox/ui-registry">github.com/swftbox/ui-registry</a>
+  </footer>
+</main>
+</body>
+</html>

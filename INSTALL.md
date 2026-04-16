@@ -26,22 +26,32 @@ Without these tokens the composites will render but look unstyled (missing shado
 
 ## Install commands
 
-The registry is currently a **local filesystem registry**. Consume each item by full path:
+The registry is hosted on GitHub Pages at https://swftbox.github.io/ui-registry/. Consume each item by its public URL:
 
 ```bash
 # Install individual composites
-npx shadcn@latest add file:///Users/aabsih/ultra/projects/swftbox-registry/registry/page-shell.json
-npx shadcn@latest add file:///Users/aabsih/ultra/projects/swftbox-registry/registry/page-header.json
-npx shadcn@latest add file:///Users/aabsih/ultra/projects/swftbox-registry/registry/filter-toolbar.json
-npx shadcn@latest add file:///Users/aabsih/ultra/projects/swftbox-registry/registry/detail-panel.json
-npx shadcn@latest add file:///Users/aabsih/ultra/projects/swftbox-registry/registry/settings-layout.json
+npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/page-shell.json
+npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/page-header.json
+npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/filter-toolbar.json
+npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/detail-panel.json
+npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/settings-layout.json
+```
+
+Root manifest (lists all items):
+```
+https://swftbox.github.io/ui-registry/registry.json
+```
+
+Discovery page with copy-pasteable commands:
+```
+https://swftbox.github.io/ui-registry/
 ```
 
 ### Proof install (one composite)
 
 ```bash
 cd <your-swftbox-project>
-npx shadcn@latest add file:///Users/aabsih/ultra/projects/swftbox-registry/registry/page-shell.json
+npx shadcn@latest add https://swftbox.github.io/ui-registry/registry/page-shell.json
 ```
 
 This writes `src/components/ui/page-shell.tsx` with exports `PageShell`, `PageShell.Sidebar`, `PageShell.Content`.
@@ -63,19 +73,15 @@ export default function App() {
 
 Note: `settings-layout` writes TWO files (`settings-section.tsx` + `settings-layout.tsx`) because SettingsLayout wraps the atomic primitives in a consistent `SettingsLayout.*` import surface.
 
-## TODO — Real hosting
+## Hosting
 
-The filesystem approach works per-developer but breaks for CI and for teammates without this exact repo path. Options:
+Hosted via GitHub Pages from `main` branch root of [`swftbox/ui-registry`](https://github.com/swftbox/ui-registry). Serving origin: `https://swftbox.github.io/ui-registry/`.
 
-- **GitHub Pages (recommended)** — publish `registry/` to a `gh-pages` branch of a swftbox public/private repo. Consumer URL becomes `https://swftbox.github.io/ui-registry/page-shell.json`. One-time DNS setup if we want `registry.swftbox.com`.
-- **S3 + CloudFront** — host `registry/*.json` as static objects behind CDN. Best if we want signed URLs / private reads.
-- **Private npm registry** — wrap the registry in a package and publish to GitHub Packages. Higher friction, not worth it for shadcn items.
-
-Pick GitHub Pages unless there's a reason to gate access. Update the `homepage` field in `registry.json` and the install URLs in this file once hosted.
+Future option: custom domain (`registry.swftbox.com`) via a one-time CNAME + `CNAME` file at repo root.
 
 ## Troubleshooting
 
-- **`ECONNREFUSED` on install** — shadcn expects an absolute `file:///` URL, not a relative path. Use the full `/Users/...` path.
+- **404 on install** — Pages propagation takes 1-5 min after a push. Verify `curl -I https://swftbox.github.io/ui-registry/registry/page-shell.json` returns `200`.
 - **`Cannot find module '@/lib/utils'`** — the host app didn't run `npx shadcn init`, or the `@/` alias isn't configured. Verify `tsconfig.json` `paths` and `components.json` `aliases`.
 - **Shadows / sidebar bg look wrong** — CSS vars missing. Copy `globals.css` from the strict-linear-ui reference (see above).
 - **Icon button has no border** — `shadow-linear-card` (or the inline `shadow-[0_0_0_0.5px_hsl(var(--border))]`) needs `--border` defined.
